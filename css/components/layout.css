@@ -1,0 +1,48 @@
+/* =========================================================
+   HABITLY — PAGE LAYOUT
+   ========================================================= */
+
+/* Shared container */
+.container {
+  width: min(var(--container-width), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-12);
+}
+
+/* Application header */
+.app-header {
+  height: var(--header-height);
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+
+  box-shadow: var(--shadow-header);
+}
+
+.header-content {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Application footer */
+.app-footer {
+  padding: var(--space-5) 0;
+
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+
+  text-align: center;
+}

@@ -1,0 +1,315 @@
+/* =========================================================
+   HABITLY — RESPONSIVE STYLES
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   TABLET — 768px AND BELOW
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 62px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .main-content {
+    padding-top: var(--space-8);
+  }
+
+  .stats-section {
+    gap: var(--space-3);
+  }
+
+  .stat-card {
+    padding: var(--space-4);
+  }
+
+  .habit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .add-habit-form {
+    align-items: stretch;
+  }
+
+  .add-habit-form input {
+    flex-basis: 100%;
+  }
+
+  .weekly-section,
+  .add-habit-section {
+    padding: var(--space-5);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE — 480px AND BELOW
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  :root {
+    --header-height: 58px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .main-content {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  /* Header */
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .header-right {
+    gap: 10px;
+  }
+
+  .current-date {
+    font-size: 10px;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  /* Welcome */
+  .welcome-section {
+    padding: 22px var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .welcome-section h1 {
+    font-size: 23px;
+  }
+
+  .welcome-message {
+    max-width: 270px;
+    font-size: 11px;
+  }
+
+  /* Statistics */
+  .stats-section {
+    gap: 9px;
+    margin-bottom: 30px;
+  }
+
+  .stat-card {
+    padding: 12px 10px;
+  }
+
+  .stat-icon {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 9px;
+    font-size: 14px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .stat-value {
+    font-size: 21px;
+  }
+
+  .stat-value span {
+    font-size: 11px;
+  }
+
+  .stat-description {
+    font-size: 9px;
+  }
+
+  /* Section headings */
+  .section-heading {
+    margin-bottom: var(--space-4);
+  }
+
+  .section-heading h2 {
+    font-size: 16px;
+  }
+
+  .section-heading p {
+    font-size: 10px;
+  }
+
+  /* Add habit and weekly progress */
+  .add-habit-section,
+  .weekly-section {
+    padding: 18px 14px;
+    margin-bottom: 28px;
+  }
+
+  .add-habit-form input {
+    min-width: 0;
+  }
+
+  .emoji-options {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  /* Weekly chart */
+  .weekly-chart {
+    height: 130px;
+    gap: var(--space-2);
+  }
+
+  .chart-column {
+    font-size: 9px;
+  }
+
+  .chart-bar {
+    width: min(100%, 28px);
+  }
+
+  .weekly-badge {
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  /* Habit filters */
+  .habit-filters {
+    gap: 6px;
+  }
+
+  .filter-button {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  /* Habit cards */
+  .habit-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .habit-card {
+    padding: 17px;
+  }
+
+  .habit-card-top {
+    margin-bottom: var(--space-3);
+  }
+
+  .habit-card h3 {
+    min-height: 0;
+  }
+
+  .habit-streak {
+    margin-bottom: 13px;
+  }
+
+  /* Footer */
+  .app-footer {
+    padding: 17px 0;
+  }
+
+  .app-footer p {
+    font-size: 9px;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   SMALL MOBILE — 360px AND BELOW
+   --------------------------------------------------------- */
+
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .header-right {
+    gap: 7px;
+  }
+
+  .current-date {
+    font-size: 9px;
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 18px;
+  }
+
+  .brand-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .stats-section {
+    gap: 7px;
+  }
+
+  .stat-card {
+    padding: 10px 7px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .stat-value span {
+    font-size: 10px;
+  }
+
+  .stat-description {
+    font-size: 8px;
+  }
+
+  .filter-button {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+
+  .weekly-chart {
+    gap: 6px;
+  }
+
+  .chart-bar {
+    width: min(100%, 24px);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
