@@ -1,6 +1,7 @@
 import { getLocalDateKey, formatDisplayDate } from "./utils/date.js";
 import { renderHabits } from "./components/habitRenderer.js";
 import { loadHabits, saveHabits } from "./services/storage.js";
+import { initializeQuote } from "./components/quote.js";
 // --------------------------------------------------
 // DOM ELEMENTS
 // --------------------------------------------------
@@ -49,6 +50,8 @@ function initializeApp() {
 
   bindEventListeners();
   updateUI();
+
+  initializeQuote();
 }
 
 // --------------------------------------------------
