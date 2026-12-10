@@ -129,6 +129,22 @@
 }
 
 
+.welcome-author {
+  display: block;
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.quote-status {
+  min-height: 16px;
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
 /* ---------------------------------------------------------
    SHARED SECTION HEADINGS
    --------------------------------------------------------- */
