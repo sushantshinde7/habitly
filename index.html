@@ -24,6 +24,9 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Application -->
+    <script type="module" src="js/app.js"></script>
   </head>
 
   <body>
@@ -36,12 +39,14 @@
         </a>
 
         <div class="header-right">
-          <p class="current-date">Monday, 7 December</p>
+          <p class="current-date" id="current-date"></p>
+
           <button
             class="theme-toggle"
             type="button"
-            aria-label="Dark mode preview (not functional yet)"
-            title="Dark mode preview"
+            aria-label="Dark mode coming soon"
+            title="Dark mode coming soon"
+            disabled
           >
             ☾
           </button>
@@ -54,7 +59,8 @@
       <section class="welcome-section" aria-label="Daily motivation">
         <p class="welcome-label">YOUR DAILY REMINDER</p>
         <h1>Small steps. Big changes.</h1>
-        <p class="welcome-message">
+
+        <p class="welcome-message" id="daily-quote">
           "Success is the sum of small efforts, repeated day in and day out."
         </p>
       </section>
@@ -64,22 +70,24 @@
         <article class="stat-card">
           <div class="stat-icon" aria-hidden="true">✓</div>
           <p class="stat-label">Done today</p>
-          <h2 class="stat-value">3<span>/5</span></h2>
+          <h2 class="stat-value">
+            <span id="completed-count">0</span><span id="total-count">/0</span>
+          </h2>
           <p class="stat-description">Habits completed</p>
         </article>
 
         <article class="stat-card">
           <div class="stat-icon" aria-hidden="true">🔥</div>
           <p class="stat-label">Best streak</p>
-          <h2 class="stat-value">12 <span>days</span></h2>
-          <p class="stat-description">Keep it going!</p>
+          <h2 class="stat-value">—</h2>
+          <p class="stat-description">Streak tracking coming soon</p>
         </article>
 
         <article class="stat-card">
           <div class="stat-icon" aria-hidden="true">📈</div>
           <p class="stat-label">This week</p>
-          <h2 class="stat-value">78<span>%</span></h2>
-          <p class="stat-description">Completion rate</p>
+          <h2 class="stat-value">—</h2>
+          <p class="stat-description">Weekly insights coming soon</p>
         </article>
       </section>
 
@@ -92,7 +100,7 @@
           </div>
         </div>
 
-        <div class="add-habit-form">
+        <form class="add-habit-form" id="habit-form" novalidate>
           <label for="habit-name" class="sr-only"> Enter a new habit </label>
 
           <input
@@ -100,18 +108,77 @@
             id="habit-name"
             name="habit-name"
             placeholder="What habit do you want to build?"
+            maxlength="60"
+            autocomplete="off"
+            aria-describedby="habit-feedback"
+            required
           />
 
-          <div class="emoji-options">
-            <span>📚</span>
-            <span>💧</span>
-            <span>🏃</span>
-            <span>🧘</span>
-            <span>✍️</span>
+          <div
+            class="emoji-options"
+            role="group"
+            aria-label="Choose a habit emoji"
+          >
+            <button
+              type="button"
+              class="emoji-option selected"
+              data-emoji="📚"
+              aria-label="Books"
+              aria-pressed="true"
+            >
+              📚
+            </button>
+
+            <button
+              type="button"
+              class="emoji-option"
+              data-emoji="💧"
+              aria-label="Water"
+              aria-pressed="false"
+            >
+              💧
+            </button>
+
+            <button
+              type="button"
+              class="emoji-option"
+              data-emoji="🏃"
+              aria-label="Running"
+              aria-pressed="false"
+            >
+              🏃
+            </button>
+
+            <button
+              type="button"
+              class="emoji-option"
+              data-emoji="🧘"
+              aria-label="Meditation"
+              aria-pressed="false"
+            >
+              🧘
+            </button>
+
+            <button
+              type="button"
+              class="emoji-option"
+              data-emoji="✍️"
+              aria-label="Writing"
+              aria-pressed="false"
+            >
+              ✍️
+            </button>
           </div>
 
-          <button type="button" class="primary-button">+ Add Habit</button>
-        </div>
+          <button type="submit" class="primary-button">+ Add Habit</button>
+
+          <p
+            class="form-feedback"
+            id="habit-feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
       </section>
 
       <!-- Weekly Progress -->
@@ -122,13 +189,13 @@
             <p>Your consistency over the last seven days.</p>
           </div>
 
-          <span class="weekly-badge">This week</span>
+          <span class="weekly-badge">Illustrative preview</span>
         </div>
 
         <div
           class="weekly-chart"
           role="img"
-          aria-label="Illustrative weekly completion chart"
+          aria-label="Illustrative weekly completion chart. Live tracking coming soon."
         >
           <div class="chart-column">
             <div class="chart-bar today-bar" style="--bar-height: 55%"></div>
@@ -178,80 +245,44 @@
 
         <!-- Habit Filters -->
         <div class="habit-filters" aria-label="Habit filters">
-          <button type="button" class="filter-button active">
-            All habits <span>5</span>
+          <button
+            type="button"
+            class="filter-button active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All habits <span id="all-count">0</span>
           </button>
 
-          <button type="button" class="filter-button">
-            Done today <span>3</span>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="completed"
+            aria-pressed="false"
+          >
+            Done today <span id="done-filter-count">0</span>
           </button>
 
-          <button type="button" class="filter-button">
-            Pending <span>2</span>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="pending"
+            aria-pressed="false"
+          >
+            Pending <span id="pending-count">0</span>
           </button>
         </div>
 
-        <!-- Habit Cards -->
-        <div class="habit-grid">
-          <article class="habit-card completed">
-            <div class="habit-card-top">
-              <span class="habit-emoji">📚</span>
-              <span class="habit-status">Completed</span>
-            </div>
+        <!-- Dynamic Habit Cards -->
+        <div class="habit-grid" id="habit-grid"></div>
 
-            <h3>Read for 30 minutes</h3>
-            <p class="habit-streak">🔥 12 day streak</p>
-
-            <button type="button" class="complete-button">✓ Completed</button>
-          </article>
-
-          <article class="habit-card completed">
-            <div class="habit-card-top">
-              <span class="habit-emoji">💧</span>
-              <span class="habit-status">Completed</span>
-            </div>
-
-            <h3>Drink 2L of water</h3>
-            <p class="habit-streak">🔥 8 day streak</p>
-
-            <button type="button" class="complete-button">✓ Completed</button>
-          </article>
-
-          <article class="habit-card">
-            <div class="habit-card-top">
-              <span class="habit-emoji">🏃</span>
-              <span class="habit-status pending">Pending</span>
-            </div>
-
-            <h3>Morning exercise</h3>
-            <p class="habit-streak">🔥 5 day streak</p>
-
-            <button type="button" class="complete-button">✓ Complete</button>
-          </article>
-
-          <article class="habit-card completed">
-            <div class="habit-card-top">
-              <span class="habit-emoji">🧘</span>
-              <span class="habit-status">Completed</span>
-            </div>
-
-            <h3>Meditate for 10 minutes</h3>
-            <p class="habit-streak">🔥 4 day streak</p>
-
-            <button type="button" class="complete-button">✓ Completed</button>
-          </article>
-
-          <article class="habit-card">
-            <div class="habit-card-top">
-              <span class="habit-emoji">✍️</span>
-              <span class="habit-status pending">Pending</span>
-            </div>
-
-            <h3>Write a journal entry</h3>
-            <p class="habit-streak">🔥 2 day streak</p>
-
-            <button type="button" class="complete-button">✓ Complete</button>
-          </article>
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state-icon" aria-hidden="true">🌱</span>
+          <h3 id="empty-state-title">No habits yet</h3>
+          <p id="empty-state-message">
+            Start small. Create your first habit and build a better routine.
+          </p>
         </div>
       </section>
     </main>
