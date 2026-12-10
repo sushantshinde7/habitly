@@ -1,8 +1,6 @@
-
-import { initialHabits } from "./data/habits.js";
 import { getLocalDateKey, formatDisplayDate } from "./utils/date.js";
 import { renderHabits } from "./components/habitRenderer.js";
-
+import { loadHabits, saveHabits } from "./services/storage.js";
 // --------------------------------------------------
 // DOM ELEMENTS
 // --------------------------------------------------
@@ -35,10 +33,7 @@ const elements = {
 // APPLICATION STATE
 // --------------------------------------------------
 
-let habits = initialHabits.map((habit) => ({
-  ...habit,
-  completedDates: [...habit.completedDates],
-}));
+let habits = [];
 
 let selectedEmoji = "📚";
 let activeFilter = "all";
@@ -48,6 +43,8 @@ let activeFilter = "all";
 // --------------------------------------------------
 
 function initializeApp() {
+  habits = loadHabits();
+
   elements.currentDate.textContent = formatDisplayDate();
 
   bindEventListeners();
@@ -112,6 +109,7 @@ function handleAddHabit(event) {
   };
 
   habits.push(newHabit);
+  saveHabits(habits);
 
   // Return to All habits so the newly created habit is visible.
   activeFilter = "all";
@@ -218,6 +216,7 @@ function toggleHabitCompletion(habitId) {
   }
 
   updateUI();
+  saveHabits(habits);
 }
 
 // --------------------------------------------------
@@ -236,7 +235,8 @@ function deleteHabit(habitId) {
   if (!confirmed) return;
 
   habits = habits.filter((item) => item.id !== habitId);
-
+  
+  saveHabits(habits);
   updateUI();
 }
 
