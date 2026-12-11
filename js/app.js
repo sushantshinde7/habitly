@@ -58,20 +58,11 @@ function initializeApp() {
 function bindEventListeners() {
   elements.habitForm.addEventListener("submit", handleAddHabit);
 
-  elements.emojiOptions.addEventListener(
-    "click",
-    handleEmojiSelection
-  );
+  elements.emojiOptions.addEventListener("click", handleEmojiSelection);
 
-  elements.habitGrid.addEventListener(
-    "click",
-    handleHabitAction
-  );
+  elements.habitGrid.addEventListener("click", handleHabitAction);
 
-  elements.habitFilters.addEventListener(
-    "click",
-    handleFilterSelection
-  );
+  elements.habitFilters.addEventListener("click", handleFilterSelection);
 
   elements.habitInput.addEventListener("input", clearFeedback);
 }
@@ -92,7 +83,7 @@ function handleAddHabit(event) {
   }
 
   const duplicateExists = habits.some(
-    (habit) => habit.name.toLowerCase() === name.toLowerCase()
+    (habit) => habit.name.toLowerCase() === name.toLowerCase(),
   );
 
   if (duplicateExists) {
@@ -109,7 +100,7 @@ function handleAddHabit(event) {
   };
 
   habits.push(newHabit);
-  saveHabits(habits);
+  const saved = persistHabits();
 
   // Return to All habits so the newly created habit is visible.
   activeFilter = "all";
@@ -118,7 +109,9 @@ function handleAddHabit(event) {
   resetEmojiSelection();
   updateFilterButtons();
 
-  showFeedback("Your new habit has been added!", "success");
+  if (saved) {
+    showFeedback("Your new habit has been added!", "success");
+  }
 
   updateUI();
   elements.habitInput.focus();
@@ -147,27 +140,23 @@ function handleEmojiSelection(event) {
 
   selectedEmoji = button.dataset.emoji;
 
-  elements.emojiOptions
-    .querySelectorAll("[data-emoji]")
-    .forEach((option) => {
-      const isSelected = option === button;
+  elements.emojiOptions.querySelectorAll("[data-emoji]").forEach((option) => {
+    const isSelected = option === button;
 
-      option.classList.toggle("selected", isSelected);
-      option.setAttribute("aria-pressed", String(isSelected));
-    });
+    option.classList.toggle("selected", isSelected);
+    option.setAttribute("aria-pressed", String(isSelected));
+  });
 }
 
 function resetEmojiSelection() {
   selectedEmoji = "📚";
 
-  elements.emojiOptions
-    .querySelectorAll("[data-emoji]")
-    .forEach((option) => {
-      const isSelected = option.dataset.emoji === selectedEmoji;
+  elements.emojiOptions.querySelectorAll("[data-emoji]").forEach((option) => {
+    const isSelected = option.dataset.emoji === selectedEmoji;
 
-      option.classList.toggle("selected", isSelected);
-      option.setAttribute("aria-pressed", String(isSelected));
-    });
+    option.classList.toggle("selected", isSelected);
+    option.setAttribute("aria-pressed", String(isSelected));
+  });
 }
 
 // --------------------------------------------------
@@ -216,7 +205,7 @@ function toggleHabitCompletion(habitId) {
   }
 
   updateUI();
-  saveHabits(habits);
+  persistHabits();
 }
 
 // --------------------------------------------------
@@ -229,15 +218,15 @@ function deleteHabit(habitId) {
   if (!habit) return;
 
   const confirmed = window.confirm(
-    `Are you sure you want to delete "${habit.name}"?`
+    `Are you sure you want to delete "${habit.name}"?`,
   );
 
   if (!confirmed) return;
 
   habits = habits.filter((item) => item.id !== habitId);
-  
-  saveHabits(habits);
+
   updateUI();
+persistHabits();
 }
 
 // --------------------------------------------------
@@ -264,14 +253,12 @@ function handleFilterSelection(event) {
 }
 
 function updateFilterButtons() {
-  elements.habitFilters
-    .querySelectorAll("[data-filter]")
-    .forEach((button) => {
-      const isActive = button.dataset.filter === activeFilter;
+  elements.habitFilters.querySelectorAll("[data-filter]").forEach((button) => {
+    const isActive = button.dataset.filter === activeFilter;
 
-      button.classList.toggle("active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
 }
 
 // --------------------------------------------------
@@ -288,6 +275,21 @@ function clearFeedback() {
   delete elements.habitFeedback.dataset.type;
 }
 
+// -------------------------------------------------- reusable helper---------------------//
+
+function persistHabits() {
+  const saved = saveHabits(habits);
+
+  if (!saved) {
+    showFeedback(
+      "Changes couldn't be saved. They may be lost after refreshing.",
+      "error",
+    );
+  }
+
+  return saved;
+}
+
 // --------------------------------------------------
 // STATISTICS
 // --------------------------------------------------
@@ -298,7 +300,7 @@ function updateStatistics() {
   const total = habits.length;
 
   const completed = habits.filter((habit) =>
-    habit.completedDates.includes(today)
+    habit.completedDates.includes(today),
   ).length;
 
   const pending = total - completed;
