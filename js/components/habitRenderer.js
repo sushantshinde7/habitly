@@ -1,4 +1,4 @@
-
+import { getCurrentStreak } from "../utils/streak.js";
 import { getLocalDateKey } from "../utils/date.js";
 
 /**
@@ -28,34 +28,42 @@ function createHabitCard(habit, today) {
   const title = document.createElement("h3");
   title.textContent = habit.name;
 
+const currentStreak = getCurrentStreak(habit.completedDates);
+
+const hasCompletedBefore = habit.completedDates.some(
+  (completionDate) => completionDate <= today
+);
+
+const streak = document.createElement("p");
+streak.className = "habit-streak";
+
+streak.textContent =
+  currentStreak > 0
+    ? `🔥 ${currentStreak} ${currentStreak === 1 ? "day" : "days"} streak`
+    : hasCompletedBefore
+      ? "🌱 Build a new streak"
+      : "🔥 Start your streak";
+
   const completionButton = document.createElement("button");
   completionButton.type = "button";
   completionButton.className = "complete-button";
   completionButton.dataset.action = "toggle-completion";
-  completionButton.setAttribute(
-    "aria-pressed",
-    String(isCompleted)
-  );
+  completionButton.setAttribute("aria-pressed", String(isCompleted));
 
-  completionButton.textContent = isCompleted
-    ? "✓ Completed"
-    : "✓ Complete";
+  completionButton.textContent = isCompleted ? "✓ Completed" : "✓ Complete";
 
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
   deleteButton.className = "delete-button";
   deleteButton.dataset.action = "delete-habit";
-  deleteButton.setAttribute(
-    "aria-label",
-    `Delete habit: ${habit.name}`
-  );
+  deleteButton.setAttribute("aria-label", `Delete habit: ${habit.name}`);
   deleteButton.textContent = "Delete";
 
   const actions = document.createElement("div");
   actions.className = "habit-card-actions";
   actions.append(completionButton, deleteButton);
 
-  card.append(cardTop, title, actions);
+  card.append(cardTop, title, streak, actions);
 
   return card;
 }
@@ -66,14 +74,10 @@ function createHabitCard(habit, today) {
 export function filterHabits(habits, filter, today = getLocalDateKey()) {
   switch (filter) {
     case "completed":
-      return habits.filter((habit) =>
-        habit.completedDates.includes(today)
-      );
+      return habits.filter((habit) => habit.completedDates.includes(today));
 
     case "pending":
-      return habits.filter(
-        (habit) => !habit.completedDates.includes(today)
-      );
+      return habits.filter((habit) => !habit.completedDates.includes(today));
 
     default:
       return habits;
