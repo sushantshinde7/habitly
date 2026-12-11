@@ -530,6 +530,25 @@
   margin-bottom: var(--space-4);
 }
 
+
+.habit-streak {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+
+  margin-top: var(--space-2);
+  padding: 5px 10px;
+
+  color: var(--color-text-secondary);
+  background: var(--color-muted);
+  border-radius: var(--radius-full);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
 .habit-emoji {
   width: 42px;
   height: 42px;
