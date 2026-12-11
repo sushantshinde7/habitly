@@ -226,7 +226,7 @@ function deleteHabit(habitId) {
   habits = habits.filter((item) => item.id !== habitId);
 
   updateUI();
-persistHabits();
+  persistHabits();
 }
 
 // --------------------------------------------------
