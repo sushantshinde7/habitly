@@ -26,6 +26,8 @@ Habitly is a responsive habit-tracking web application designed to help users bu
 habitly/
 │
 ├── assets/
+│   ├── icons/
+│   └── images/
 │
 ├── css/
 │   ├── base/
@@ -43,9 +45,28 @@ habitly/
 ├── docs/
 │   └── DEVELOPMENT.md
 │
+├── js/
+│   ├── components/
+│   │   ├── habitRenderer.js
+│   │   └── quote.js
+│   │
+│   ├── data/
+│   │   └── habits.js
+│   │
+│   ├── services/
+│   │   ├── quoteService.js
+│   │   └── storage.js
+│   │
+│   ├── utils/
+│   │   ├── date.js
+│   │   └── streak.js
+│   │
+│   └── app.js
+│
 ├── .gitignore
 ├── index.html
 └── README.md
+
 ```
 
 ## Getting Started
