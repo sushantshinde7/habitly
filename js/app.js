@@ -1,7 +1,9 @@
+
 import { getLocalDateKey, formatDisplayDate } from "./utils/date.js";
 import { renderHabits } from "./components/habitRenderer.js";
 import { loadHabits, saveHabits } from "./services/storage.js";
 import { initializeQuote } from "./components/quote.js";
+
 // --------------------------------------------------
 // DOM ELEMENTS
 // --------------------------------------------------
@@ -112,7 +114,7 @@ function handleAddHabit(event) {
   };
 
   habits.push(newHabit);
-  saveHabits(habits);
+  const saved = persistHabits();
 
   // Return to All habits so the newly created habit is visible.
   activeFilter = "all";
@@ -121,7 +123,9 @@ function handleAddHabit(event) {
   resetEmojiSelection();
   updateFilterButtons();
 
-  showFeedback("Your new habit has been added!", "success");
+  if (saved) {
+    showFeedback("Your new habit has been added!", "success");
+  }
 
   updateUI();
   elements.habitInput.focus();
@@ -219,7 +223,7 @@ function toggleHabitCompletion(habitId) {
   }
 
   updateUI();
-  saveHabits(habits);
+  persistHabits();
 }
 
 // --------------------------------------------------
@@ -238,9 +242,9 @@ function deleteHabit(habitId) {
   if (!confirmed) return;
 
   habits = habits.filter((item) => item.id !== habitId);
-  
-  saveHabits(habits);
+
   updateUI();
+  persistHabits();
 }
 
 // --------------------------------------------------
@@ -289,6 +293,23 @@ function showFeedback(message, type) {
 function clearFeedback() {
   elements.habitFeedback.textContent = "";
   delete elements.habitFeedback.dataset.type;
+}
+
+// --------------------------------------------------
+// HABIT PERSISTENCE
+// --------------------------------------------------
+
+function persistHabits() {
+  const saved = saveHabits(habits);
+
+  if (!saved) {
+    showFeedback(
+      "Changes couldn't be saved. They may be lost after refreshing.",
+      "error"
+    );
+  }
+
+  return saved;
 }
 
 // --------------------------------------------------
