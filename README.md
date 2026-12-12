@@ -1,28 +1,51 @@
-# Habitly — Build Better Habits
+# Habitly - Build Better Habits
 
-Habitly is a responsive habit-tracking web application designed to help users build consistent daily routines and monitor their progress. It features a clean dashboard with habit cards, progress summaries, weekly activity visualization, and a simple interface focused on consistency and personal growth.
+Habitly is a responsive habit-tracking web application that helps users
+build consistent daily routines, track completions, and monitor their
+streaks. It provides a simple dashboard for managing everyday habits and
+reviewing daily progress.
+
+**Live Demo:** https://sushantshinde7.github.io/habitly/
 
 ## Features
 
-- **Dashboard overview** — Summary cards displaying daily completion, best streak, and weekly completion rate.
-- **Habit cards** — Displays habits with their names, emojis, completion status, and current streaks.
-- **Habit creation interface** — A dedicated input area for entering new habits.
-- **Weekly progress visualization** — A visual representation of activity across seven days.
-- **Habit filters** — Interface options for viewing all, completed, and pending habits.
-- **Responsive layout** — Adapts to desktop, tablet, and mobile screen sizes.
-- **Accessible structure** — Uses semantic HTML elements, descriptive labels, and visible keyboard focus styles.
+-   **Habit management** - Add and delete habits, with an emoji
+    selection for each habit.
+-   **Input validation** - Prevents empty habit names and duplicate
+    habit entries.
+-   **Daily completion tracking** - Mark a habit as complete for the
+    current day or undo its completion.
+-   **Daily progress summary** - Displays the number of habits
+    completed today and updates as habits are changed.
+-   **Streak tracking** - Calculates a habit's current streak from its
+    completion dates.
+-   **Persistent data** - Saves habits and completion dates in the
+    browser using `localStorage`, so data remains available after a page
+    refresh.
+-   **Storage error handling** - Handles unavailable or invalid stored
+    data and reports when changes cannot be saved.
+-   **Daily quote** - Retrieves a quote from the DummyJSON Quotes API,
+    with a loading state and fallback content if the request fails.
+-   **Responsive interface** - Adapts the layout for desktop, tablet,
+    and mobile screens.
+-   **Accessible interactions** - Includes semantic page structure,
+    labelled controls, and keyboard-friendly habit entry.
 
 ## Technologies Used
 
-- HTML5
-- CSS3
-- CSS Grid and Flexbox
-- CSS Custom Properties
-- Google Fonts — Inter
+-   **HTML5** - Semantic page structure.
+-   **CSS3** - Responsive styling, CSS Grid, Flexbox, and custom
+    properties.
+-   **JavaScript (ES modules)** - Application logic, reusable
+    rendering, date utilities, and streak calculations.
+-   **Browser `localStorage`** - Client-side habit persistence.
+-   **Fetch API and async/await** - Retrieves the daily quote.
+-   **DummyJSON Quotes API** - Provides the daily quote.
+-   **Google Fonts - Inter** - Interface typography.
 
 ## Project Structure
 
-```text
+``` text
 habitly/
 │
 ├── assets/
@@ -31,9 +54,9 @@ habitly/
 │
 ├── css/
 │   ├── base/
-│   │   ├── variables.css
+│   │   ├── global.css
 │   │   ├── reset.css
-│   │   └── global.css
+│   │   └── variables.css
 │   │
 │   ├── components/
 │   │   ├── components.css
@@ -66,49 +89,48 @@ habitly/
 ├── .gitignore
 ├── index.html
 └── README.md
-
 ```
 
 ## Getting Started
 
 ### Run Locally
 
-1. Clone the repository:
+1.  Clone the repository:
 
-   ```bash
-   git clone https://github.com/sushantshinde7/habitly.git
-   ```
+    ``` bash
+    git clone https://github.com/sushantshinde7/habitly.git
+    ```
 
-2. Navigate to the project directory:
+2.  Navigate to the project directory:
 
-   ```bash
-   cd habitly
-   ```
+    ``` bash
+    cd habitly
+    ```
 
-3. Open the project in Visual Studio Code.
+3.  Open the project folder in Visual Studio Code.
 
-4. Launch `index.html` using the Live Server extension, or open the file directly in a browser.
+4.  Launch `index.html` using the Live Server extension.
 
-No package installation or build process is required.
+No package installation or build step is required.
 
-## Implementation Notes
+## How Data Is Stored
 
-- The application currently uses static sample data to demonstrate the dashboard layout and habit-tracking interface.
-- Styling is organized into separate files for design variables, base styles, layout, components, and responsive rules.
-- The main stylesheet imports the individual CSS files through `css/style.css`.
-- The layout uses CSS Grid and Flexbox to maintain consistency across different screen sizes.
-- Google Fonts provides the Inter typeface.
+Habitly stores habit data in the browser's `localStorage`. Each habit
+maintains its identifying information and a list of completion dates.
+The application loads saved data when it starts and updates the stored
+data when habits are added, completed, or deleted.
 
-## Planned Improvements
+Because the data is stored locally in the browser, it is specific to
+that browser and device. Clearing the browser's site data will remove
+the saved habits.
 
-- Add, edit, and delete habits.
-- Implement habit completion and streak tracking.
-- Calculate dashboard statistics dynamically.
-- Add functional habit filters.
-- Introduce persistent storage for habit data.
-- Implement light and dark themes.
-- Make weekly progress visualization dynamic.
+## API
+
+The daily quote is retrieved from the [DummyJSON Quotes
+API](https://dummyjson.com/quotes/random). If the request fails or the
+service is unavailable, Habitly displays a fallback quote.
 
 ## License
 
-This project is available for personal learning and development purposes.
+This project is available for personal learning and development
+purposes.
