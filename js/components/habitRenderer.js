@@ -33,21 +33,21 @@ function createHabitCard(habit, today, justCompletedId) {
   const title = document.createElement("h3");
   title.textContent = habit.name;
 
-const currentStreak = calculateStreak(habit.completedDates);
+  const currentStreak = calculateStreak(habit.completedDates);
 
-const hasCompletedBefore = habit.completedDates.some(
-  (completionDate) => completionDate <= today
-);
+  const hasCompletedBefore = habit.completedDates.some(
+    (completionDate) => completionDate <= today
+  );
 
-const streak = document.createElement("p");
-streak.className = "habit-streak";
+  const streak = document.createElement("p");
+  streak.className = "habit-streak";
 
-streak.textContent =
-  currentStreak > 0
-    ? `🔥 ${currentStreak} ${currentStreak === 1 ? "day" : "days"} streak`
-    : hasCompletedBefore
-      ? "🌱 Build a new streak"
-      : "🔥 Start your streak";
+  streak.textContent =
+    currentStreak > 0
+      ? `🔥 ${currentStreak} ${currentStreak === 1 ? "day" : "days"} streak`
+      : hasCompletedBefore
+        ? "🌱 Build a new streak"
+        : "🔥 Start your streak";
 
   const previousStreak = previousStreaks.get(habit.id);
   streak.classList.toggle(

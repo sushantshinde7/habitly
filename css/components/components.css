@@ -2,7 +2,6 @@
    HABITLY — UI COMPONENTS
    ========================================================= */
 
-
 /* ---------------------------------------------------------
    HEADER COMPONENTS
    --------------------------------------------------------- */
@@ -64,7 +63,6 @@
 .theme-toggle:hover {
   background: var(--color-white-medium);
 }
-
 
 /* ---------------------------------------------------------
    WELCOME SECTION
@@ -128,7 +126,6 @@
   font-size: 13px;
 }
 
-
 .welcome-author {
   display: block;
   margin-top: 10px;
@@ -172,7 +169,6 @@
   color: var(--color-text-secondary);
   font-size: 12px;
 }
-
 
 /* ---------------------------------------------------------
    STATISTICS
@@ -260,7 +256,6 @@
   font-size: 11px;
 }
 
-
 /* ---------------------------------------------------------
    ADD HABIT
    --------------------------------------------------------- */
@@ -315,7 +310,6 @@
   gap: 6px;
 }
 
-
 .emoji-options button {
   width: 44px;
   height: 44px;
@@ -345,7 +339,6 @@
   border-color: var(--color-border-accent);
 }
 
-
 .primary-button {
   min-height: 44px;
   padding: 0 18px;
@@ -368,7 +361,6 @@
   background: var(--color-accent-hover);
   transform: translateY(-1px);
 }
-
 
 /* ---------------------------------------------------------
    WEEKLY PROGRESS
@@ -436,7 +428,6 @@
   background: var(--color-accent);
 }
 
-
 /* ---------------------------------------------------------
    HABIT FILTERS
    --------------------------------------------------------- */
@@ -496,7 +487,6 @@
   color: var(--color-on-active);
 }
 
-
 /* ---------------------------------------------------------
    HABIT CARDS
    --------------------------------------------------------- */
@@ -538,24 +528,19 @@
   margin-bottom: var(--space-4);
 }
 
-
 .habit-streak {
   display: inline-flex;
   align-items: center;
   width: fit-content;
 
-  margin-top: var(--space-2);
+  margin: 5px 0 17px;
   padding: 5px 10px;
 
   color: var(--color-text-secondary);
-  background: var(--color-muted);
-  border-radius: var(--radius-full);
-
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   line-height: 1.4;
 }
-
 
 .habit-emoji {
   width: 42px;
@@ -597,15 +582,6 @@
   line-height: 1.5;
 }
 
-.habit-streak {
-  margin-top: 5px;
-  margin-bottom: 17px;
-
-  color: var(--color-text-secondary);
-  font-size: 11px;
-  font-weight: 500;
-}
-
 .complete-button {
   width: 100%;
   min-height: 44px;
@@ -638,7 +614,6 @@
 .habit-card.completed .complete-button:hover {
   background: var(--color-success-hover);
 }
-
 
 .habit-card-actions {
   display: flex;
@@ -675,9 +650,8 @@
   border-color: var(--color-warning);
 }
 
-
 /* ---------------------------------------------------------
-FORM FEEDBACK
+   FORM FEEDBACK
    --------------------------------------------------------- */
 
 .form-feedback {
@@ -722,8 +696,6 @@ FORM FEEDBACK
   color: var(--color-text-secondary);
   font-size: 13px;
 }
-
-
 
 /* ---------------------------------------------------------
    FOOTER CONTENT
