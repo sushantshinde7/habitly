@@ -37,9 +37,11 @@ const elements = {
 // APPLICATION STATE
 // --------------------------------------------------
 
+const DEFAULT_EMOJI = "📚";
+
 let habits = [];
 
-let selectedEmoji = "📚";
+let selectedEmoji = DEFAULT_EMOJI;
 let activeFilter = "all";
 
 // --------------------------------------------------
@@ -119,7 +121,7 @@ function handleAddHabit(event) {
   const saved = persistHabits();
 
   elements.habitInput.value = "";
-  resetEmojiSelection();
+  selectEmoji(DEFAULT_EMOJI);
 
   if (saved) {
     showFeedback(
@@ -153,27 +155,16 @@ function createHabitId() {
 function handleEmojiSelection(event) {
   const button = event.target.closest("[data-emoji]");
 
-  if (!button) return;
-
-  selectedEmoji = button.dataset.emoji;
-
-  elements.emojiOptions
-    .querySelectorAll("[data-emoji]")
-    .forEach((option) => {
-      const isSelected = option === button;
-
-      option.classList.toggle("selected", isSelected);
-      option.setAttribute("aria-pressed", String(isSelected));
-    });
+  if (button) selectEmoji(button.dataset.emoji);
 }
 
-function resetEmojiSelection() {
-  selectedEmoji = "📚";
+function selectEmoji(emoji) {
+  selectedEmoji = emoji;
 
   elements.emojiOptions
     .querySelectorAll("[data-emoji]")
     .forEach((option) => {
-      const isSelected = option.dataset.emoji === selectedEmoji;
+      const isSelected = option.dataset.emoji === emoji;
 
       option.classList.toggle("selected", isSelected);
       option.setAttribute("aria-pressed", String(isSelected));

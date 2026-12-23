@@ -26,8 +26,7 @@ Habitly uses native JavaScript ES modules and browser APIs. No package manager, 
 habitly/
 │
 ├── assets/
-│   ├── icons/
-│   └── images/
+│   └── images/                  # README screenshots
 │
 ├── css/
 │   ├── base/
@@ -36,6 +35,7 @@ habitly/
 │   │   └── variables.css
 │   │
 │   ├── components/
+│   │   ├── animations.css
 │   │   ├── components.css
 │   │   └── layout.css
 │   │
@@ -48,7 +48,9 @@ habitly/
 ├── js/
 │   ├── components/
 │   │   ├── habitRenderer.js
-│   │   └── quote.js
+│   │   ├── insights.js
+│   │   ├── quote.js
+│   │   └── themeToggle.js
 │   │
 │   ├── data/
 │   │   └── habits.js
@@ -59,9 +61,11 @@ habitly/
 │   │
 │   ├── utils/
 │   │   ├── date.js
+│   │   ├── stats.js
 │   │   └── streak.js
 │   │
-│   └── app.js
+│   ├── app.js
+│   └── themeInit.js
 │
 ├── .gitignore
 ├── index.html
@@ -149,6 +153,22 @@ Contains date-related helpers used by the application. Completion dates are hand
 
 Contains the logic for calculating a habit's current streak from its recorded completion dates.
 
+### `js/components/insights.js`
+
+Renders the best streak, the weekly completion rate and the 7-day chart. It remembers the previous values so only changed bars animate.
+
+### `js/components/themeToggle.js` and `js/themeInit.js`
+
+`themeInit.js` sets the theme before the page draws, which avoids a flash of the wrong colors. `themeToggle.js` handles the header button, saves the choice and follows the system setting until the visitor chooses.
+
+### `js/utils/stats.js`
+
+Pure functions for the best streak and the 7-day figures.
+
+- **Daily percentage:** habits completed that day ÷ current number of habits.
+- **Weekly rate:** completions in the last 7 days ÷ (current number of habits × 7).
+- With no habits, every figure is 0.
+
 ## 4. Application Data and Persistence
 
 Habitly maintains its active habit data in JavaScript while the application is running. Changes are written to `localStorage` so they can be restored when the page is loaded again.
@@ -161,6 +181,13 @@ The general data flow is:
 4. When a user adds, completes, or deletes a habit, the application updates its active data.
 5. The updated data is saved to `localStorage`.
 6. The interface reflects the latest application state.
+
+### Storage Keys
+
+| Key                 | Value                                                        |
+| ------------------- | ------------------------------------------------------------ |
+| `habitly_habits_v1` | Array of habits                                              |
+| `habitly_theme`     | `light` or `dark`, saved only after the visitor chooses one |
 
 ### Storage Limitations
 
@@ -223,6 +250,14 @@ Controls the main page layout, including the content container, header, main con
 
 Contains styles for the application's interface components, such as the dashboard sections, summary cards, habit form, habit cards, and quote area.
 
+### `components/animations.css`
+
+Contains the card fade-in, button pop, streak bump and chart growth. All of them run only when the visitor has not asked for reduced motion.
+
+### Theming
+
+Light values are defined under `:root` and dark values under `:root[data-theme="dark"]`. Add new colors in `variables.css` and check both themes. The `theme-transition` class adds the color fade only while the theme is changing.
+
 ### `responsive.css`
 
 Contains media queries for smaller viewports and supported accessibility preferences such as reduced motion.
@@ -236,7 +271,8 @@ Acts as the main stylesheet and imports the other CSS files in a deliberate orde
 3. Global styles
 4. Layout styles
 5. Component styles
-6. Responsive styles
+6. Animations
+7. Responsive styles
 
 The HTML document references this entry point:
 
@@ -304,6 +340,9 @@ Maintain accessibility when adding or modifying interface elements.
 - Provide meaningful alternative text for informative images.
 - Respect the user's reduced-motion preference.
 - Ensure interactive controls can be used with a keyboard.
+- Keep buttons at least 44px tall.
+- Maintain a text contrast of at least 4.5:1 in both themes.
+- Restore keyboard focus when a re-render replaces the focused element.
 
 ## 10. Maintenance and Verification
 
@@ -317,5 +356,9 @@ Before considering a change complete:
 6. Check the browser console for errors.
 7. Run `git diff --check` before committing.
 8. Remove obsolete or duplicate code and styles.
+9. Check both themes and turn on reduced motion.
+10. Delete every habit and confirm the stats and chart show 0.
+
+Work on one branch per feature (`feature/...`, `docs/...`) and merge it into `main`.
 
 Keep changes focused and preserve the separation of responsibilities across the project.
