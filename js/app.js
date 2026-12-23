@@ -218,14 +218,15 @@ function toggleHabitCompletion(habitId) {
   const today = getLocalDateKey();
 
   const completionIndex = habit.completedDates.indexOf(today);
+  const isCompleting = completionIndex === -1;
 
-  if (completionIndex === -1) {
+  if (isCompleting) {
     habit.completedDates.push(today);
   } else {
     habit.completedDates.splice(completionIndex, 1);
   }
 
-  updateUI();
+  updateUI(isCompleting ? habitId : undefined);
   persistHabits();
 }
 
@@ -344,7 +345,7 @@ function updateStatistics() {
 // UI RENDERING
 // --------------------------------------------------
 
-function updateUI() {
+function updateUI(justCompletedId) {
   const today = getLocalDateKey();
 
   renderHabits({
@@ -355,6 +356,7 @@ function updateUI() {
     habits,
     filter: activeFilter,
     today,
+    justCompletedId,
   });
 
   updateStatistics();

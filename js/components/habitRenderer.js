@@ -1,15 +1,20 @@
 import { calculateStreak } from "../utils/streak.js";
 import { getLocalDateKey } from "../utils/date.js";
 
+// Remembered between renders, so only real changes are animated.
+const previousStreaks = new Map();
+let previousCardIds = new Set();
+
 /**
  * Creates a habit card element.
  */
-function createHabitCard(habit, today) {
+function createHabitCard(habit, today, justCompletedId) {
   const isCompleted = habit.completedDates.includes(today);
 
   const card = document.createElement("article");
   card.className = `habit-card${isCompleted ? " completed" : ""}`;
   card.dataset.habitId = habit.id;
+  card.classList.toggle("fade-in", !previousCardIds.has(habit.id));
 
   const cardTop = document.createElement("div");
   cardTop.className = "habit-card-top";
@@ -44,9 +49,17 @@ streak.textContent =
       ? "🌱 Build a new streak"
       : "🔥 Start your streak";
 
+  const previousStreak = previousStreaks.get(habit.id);
+  streak.classList.toggle(
+    "bump",
+    previousStreak !== undefined && previousStreak !== currentStreak
+  );
+  previousStreaks.set(habit.id, currentStreak);
+
   const completionButton = document.createElement("button");
   completionButton.type = "button";
   completionButton.className = "complete-button";
+  completionButton.classList.toggle("pop", habit.id === justCompletedId);
   completionButton.dataset.action = "toggle-completion";
   completionButton.setAttribute("aria-pressed", String(isCompleted));
 
@@ -95,16 +108,18 @@ export function renderHabits({
   habits,
   filter,
   today = getLocalDateKey(),
+  justCompletedId,
 }) {
   const visibleHabits = filterHabits(habits, filter, today);
 
   const fragment = document.createDocumentFragment();
 
   visibleHabits.forEach((habit) => {
-    fragment.append(createHabitCard(habit, today));
+    fragment.append(createHabitCard(habit, today, justCompletedId));
   });
 
   container.replaceChildren(fragment);
+  previousCardIds = new Set(visibleHabits.map((habit) => habit.id));
 
   const isEmpty = visibleHabits.length === 0;
 
