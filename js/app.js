@@ -3,6 +3,7 @@ import { renderHabits } from "./components/habitRenderer.js";
 import { loadHabits, saveHabits } from "./services/storage.js";
 import { initializeQuote } from "./components/quote.js";
 import { renderInsights } from "./components/insights.js";
+import { initializeTheme } from "./components/themeToggle.js";
 
 // --------------------------------------------------
 // DOM ELEMENTS
@@ -50,6 +51,7 @@ function initializeApp() {
 
   elements.currentDate.textContent = formatDisplayDate();
 
+  initializeTheme();
   bindEventListeners();
   updateUI();
 
