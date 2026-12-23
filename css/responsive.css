@@ -81,12 +81,10 @@
   }
 
   .current-date {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .theme-toggle {
-    width: 32px;
-    height: 32px;
     font-size: 16px;
   }
 
@@ -123,7 +121,7 @@
   }
 
   .stat-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .stat-value {
@@ -135,7 +133,7 @@
   }
 
   .stat-description {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   /* Section headings */
@@ -148,7 +146,7 @@
   }
 
   .section-heading p {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   /* Add habit and weekly progress */
@@ -178,7 +176,7 @@
   }
 
   .chart-column {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .chart-track {
@@ -193,7 +191,7 @@
 
   .filter-button {
     padding: 7px 10px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   /* Habit cards */
@@ -224,7 +222,7 @@
   }
 
   .app-footer p {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
@@ -243,7 +241,7 @@
   }
 
   .current-date {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .brand {
@@ -269,17 +267,17 @@
   }
 
   .stat-value span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .stat-description {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .filter-button {
     gap: 5px;
     padding-inline: 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .weekly-chart {

@@ -49,6 +49,12 @@ a {
   outline-offset: 3px;
 }
 
+/* The header and hero stay dark, so they need the brighter ring */
+.app-header :focus-visible,
+.welcome-section :focus-visible {
+  outline-color: var(--color-focus-ring-on-dark);
+}
+
 /* Text selection */
 ::selection {
   background: var(--color-selection);

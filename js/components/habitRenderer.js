@@ -65,6 +65,11 @@ streak.textContent =
 
   completionButton.textContent = isCompleted ? "✓ Completed" : "✓ Complete";
 
+  completionButton.setAttribute(
+    "aria-label",
+    `${isCompleted ? "Completed" : "Complete"}: ${habit.name}`
+  );
+
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
   deleteButton.className = "delete-button";
