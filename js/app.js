@@ -1,8 +1,8 @@
-
 import { getLocalDateKey, formatDisplayDate } from "./utils/date.js";
 import { renderHabits } from "./components/habitRenderer.js";
 import { loadHabits, saveHabits } from "./services/storage.js";
 import { initializeQuote } from "./components/quote.js";
+import { renderInsights } from "./components/insights.js";
 
 // --------------------------------------------------
 // DOM ELEMENTS
@@ -116,15 +116,16 @@ function handleAddHabit(event) {
   habits.push(newHabit);
   const saved = persistHabits();
 
-  // Return to All habits so the newly created habit is visible.
-  activeFilter = "all";
-
   elements.habitInput.value = "";
   resetEmojiSelection();
-  updateFilterButtons();
 
   if (saved) {
-    showFeedback("Your new habit has been added!", "success");
+    showFeedback(
+      activeFilter === "completed"
+        ? "Habit added! You'll find it under Pending."
+        : "Your new habit has been added!",
+      "success"
+    );
   }
 
   updateUI();
@@ -355,6 +356,7 @@ function updateUI() {
   });
 
   updateStatistics();
+  renderInsights(habits);
 }
 
 // --------------------------------------------------
