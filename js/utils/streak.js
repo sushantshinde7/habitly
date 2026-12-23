@@ -1,7 +1,6 @@
-
 import { getLocalDateKey } from "./date.js";
 
-export function getCurrentStreak(completedDates, today = new Date()) {
+export function calculateStreak(completedDates, today = new Date()) {
   if (!Array.isArray(completedDates)) {
     return 0;
   }

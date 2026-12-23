@@ -1,4 +1,4 @@
-import { getCurrentStreak } from "../utils/streak.js";
+import { calculateStreak } from "../utils/streak.js";
 import { getLocalDateKey } from "../utils/date.js";
 
 /**
@@ -28,7 +28,7 @@ function createHabitCard(habit, today) {
   const title = document.createElement("h3");
   title.textContent = habit.name;
 
-const currentStreak = getCurrentStreak(habit.completedDates);
+const currentStreak = calculateStreak(habit.completedDates);
 
 const hasCompletedBefore = habit.completedDates.some(
   (completionDate) => completionDate <= today
