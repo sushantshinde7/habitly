@@ -2,12 +2,39 @@
    HABITLY — DESIGN TOKENS
    ========================================================= */
 
+/* Smooth fade, only while the theme is being switched */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease !important;
+}
+
 :root {
+  color-scheme: light;
+
   /* Brand */
   --color-primary: #142b45;
   --color-primary-hover: #1d3b5d;
-  --color-accent: #20bfa9;
-  --color-accent-hover: #18a992;
+  --color-accent: #14b8a6;
+  --color-accent-hover: #0f9f8f;
+
+  /* Theme roles */
+  --color-heading: #142b45;
+  --color-on-accent: #142b45;
+  --color-active: #142b45;
+  --color-on-active: #ffffff;
+  --color-on-primary-soft: rgba(255, 255, 255, 0.8);
+  --color-hero-start: #142b45;
+  --color-hero-end: #204866;
+  --color-bar: rgba(20, 184, 166, 0.35);
+  --color-selection: rgba(20, 184, 166, 0.2);
+  --color-ring-inner: rgba(255, 255, 255, 0.025);
+  --color-ring-outer: rgba(255, 255, 255, 0.02);
 
   /* Backgrounds */
   --color-background: #f4f7fb;
@@ -30,10 +57,10 @@
 
   /* Borders */
   --color-border: #e5ebf1;
-  --color-border-accent: rgba(32, 191, 169, 0.45);
+  --color-border-accent: rgba(20, 184, 166, 0.45);
 
   /* Overlays */
-  --color-focus-ring: rgba(32, 191, 169, 0.35);
+  --color-focus-ring: rgba(20, 184, 166, 0.6);
   --color-white-soft: rgba(255, 255, 255, 0.1);
   --color-white-medium: rgba(255, 255, 255, 0.2);
   --color-white-border: rgba(255, 255, 255, 0.12);
@@ -73,4 +100,38 @@
   /* Transitions */
   --transition-fast: 180ms ease;
   --transition-normal: 250ms ease;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #101b30;
+
+  --color-heading: #e6edf7;
+  --color-active: #14b8a6;
+  --color-on-active: #08152a;
+  --color-hero-start: #14213a;
+  --color-hero-end: #1b3352;
+
+  --color-background: #0b1220;
+  --color-surface: #14213a;
+  --color-surface-muted: #1d2d4a;
+
+  --color-text: #e6edf7;
+  --color-text-secondary: #a9b7cc;
+  --color-text-muted: #8fa0ba;
+
+  --color-success: #4ade9b;
+  --color-success-bg: #12362f;
+  --color-success-hover: #17453b;
+
+  --color-warning: #fbbf5c;
+  --color-warning-bg: #3a2c17;
+
+  --color-border: #263757;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-header: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
