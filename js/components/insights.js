@@ -2,7 +2,10 @@ import { getBestStreak, getWeeklyStats } from "../utils/stats.js";
 
 const dayName = new Intl.DateTimeFormat("en-IN", { weekday: "short" });
 
-function createChartColumn({ date, percent }, isToday) {
+// Remembered between renders, so only changed bars grow again.
+let previousPercents = [];
+
+function createChartColumn({ date, percent }, isToday, hasChanged) {
   const column = document.createElement("div");
   column.className = `chart-column${isToday ? " today" : ""}`;
 
@@ -13,7 +16,7 @@ function createChartColumn({ date, percent }, isToday) {
   track.className = "chart-track";
 
   const bar = document.createElement("div");
-  bar.className = "chart-bar";
+  bar.className = `chart-bar${hasChanged ? " grow" : ""}`;
   bar.style.setProperty("--bar-height", `${percent}%`);
   track.append(bar);
 
@@ -35,9 +38,14 @@ export function renderInsights(habits) {
 
   chart.replaceChildren(
     ...days.map((day, index) =>
-      createChartColumn(day, index === days.length - 1)
+      createChartColumn(
+        day,
+        index === days.length - 1,
+        day.percent !== previousPercents[index]
+      )
     )
   );
+  previousPercents = days.map((day) => day.percent);
 
   chart.setAttribute(
     "aria-label",

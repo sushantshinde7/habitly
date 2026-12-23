@@ -8,5 +8,6 @@
 
 @import url("./components/layout.css");
 @import url("./components/components.css");
+@import url("./components/animations.css");
 
 @import url("./responsive.css");

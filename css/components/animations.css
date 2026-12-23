@@ -1,0 +1,48 @@
+/* =========================================================
+   HABITLY — ANIMATIONS
+   Only for visitors who have not asked for reduced motion.
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .habit-card.fade-in {
+    animation: fade-in 350ms ease backwards;
+  }
+
+  .complete-button.pop {
+    animation: pop 350ms ease;
+  }
+
+  .habit-streak.bump {
+    animation: bump 450ms ease;
+  }
+
+  .chart-bar.grow {
+    animation: grow 600ms ease-out backwards;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes pop {
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes bump {
+    40% {
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      height: 0;
+      min-height: 0;
+    }
+  }
+}
