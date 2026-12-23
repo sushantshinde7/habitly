@@ -227,6 +227,7 @@ function toggleHabitCompletion(habitId) {
   }
 
   updateUI(isCompleting ? habitId : undefined);
+  restoreCardFocus(habitId);
   persistHabits();
 }
 
@@ -248,7 +249,29 @@ function deleteHabit(habitId) {
   habits = habits.filter((item) => item.id !== habitId);
 
   updateUI();
+  focusActiveFilter();
   persistHabits();
+}
+
+// --------------------------------------------------
+// KEYBOARD FOCUS
+// --------------------------------------------------
+
+// Cards are rebuilt on every change, so focus has to be put back.
+function restoreCardFocus(habitId) {
+  const button = elements.habitGrid.querySelector(
+    `[data-habit-id="${CSS.escape(habitId)}"] .complete-button`
+  );
+
+  if (button) {
+    button.focus();
+  } else {
+    focusActiveFilter();
+  }
+}
+
+function focusActiveFilter() {
+  elements.habitFilters.querySelector(".active").focus();
 }
 
 // --------------------------------------------------
